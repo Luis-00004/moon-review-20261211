@@ -14,6 +14,10 @@ Stdlib only. Deterministic. No trailing newline.
 import os
 import sys
 
+# The sealed gate: /output/entry.txt must be UTF-8 text of 1 to 140
+# characters, not only white space. Keep the limit in one place.
+MAX_CHARS = 140
+
 LINE = (
     "I watched your lights blink on, one by one, for four billion years "
     "\u2014 and not one of you ever looked up to wave."
@@ -26,8 +30,10 @@ def validate(text):
         raise ValueError("entry must not be empty or whitespace-only")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line, no newlines allowed")
-    if not 1 <= len(text) <= 140:
-        raise ValueError("entry must be 1-140 characters, got %d" % len(text))
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError(
+            "entry must be 1-%d characters, got %d" % (MAX_CHARS, len(text))
+        )
 
 
 def main():
